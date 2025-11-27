@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>清除緩存測試</title>
+</head>
+<body>
+  <h1>測試 Config.js 加載</h1>
+  <pre id="output"></pre>
+
+  <script type="module">
+    const output = document.getElementById('output');
+
+    try {
+      output.textContent = '正在加載 Config.js...\n';
+
+      const module = await import('./src/utils/Config.js?v=' + Date.now());
+
+      output.textContent += 'Config 模塊加載成功！\n\n';
+      output.textContent += 'Config.COLORS = ' + JSON.stringify(module.Config.COLORS, null, 2) + '\n\n';
+
+      if (module.Config.COLORS && module.Config.COLORS.BACKGROUND) {
+        output.textContent += '✅ Config.COLORS.BACKGROUND 存在: ' + module.Config.COLORS.BACKGROUND + '\n';
+        output.textContent += '\n緩存已清除，可以返回主頁面了！\n';
+        output.textContent += '\n<a href="index.html">返回遊戲</a>';
+      } else {
+        output.textContent += '❌ Config.COLORS.BACKGROUND 不存在！\n';
+      }
+    } catch (error) {
+      output.textContent += '錯誤: ' + error.message + '\n';
+      output.textContent += error.stack;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #1a1a1a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: #ffffff;
+}
+
+#game-container {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+#game-canvas {
+  border: 2px solid #333;
+  background-color: #2a2a2a;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Loading Screen */
+#loading-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.95);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+#loading-screen.active {
+  display: flex;
+}
+
+#loading-screen h1 {
+  font-size: 48px;
+  margin-bottom: 30px;
+  color: #4CAF50;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#loading-bar {
+  width: 400px;
+  height: 30px;
+  border: 3px solid #4CAF50;
+  margin: 20px 0;
+  background-color: #000;
+}
+
+#loading-progress {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50, #8BC34A);
+  transition: width 0.3s ease;
+}
+
+#loading-text {
+  font-size: 16px;
+  color: #aaa;
+  margin-top: 10px;
+}
+
+/* UI Overlay (HUD) */
+#ui-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hud-top {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 20px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+}
+
+.hud-top > div {
+  font-size: 20px;
+  font-weight: bold;
+  text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.8);
+}
+
+#score { color: #FFD700; }
+#wave { color: #FF6B6B; }
+#enemies { color: #FF8C00; }
+#fps { color: #4CAF50; font-size: 14px; }
+
+.debug { display: none; } /* Hidden by default, shown in debug mode */
+
+.hud-bottom {
+  position: absolute;
+  bottom: 15px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.health-container {
+  flex: 1;
+}
+
+.health-container label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.health-bar-bg {
+  width: 100%;
+  height: 20px;
+  background-color: #333;
+  border: 2px solid #666;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.health-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #f44336, #ff9800);
+  transition: width 0.3s ease;
+  width: 100%;
+}
+
+#player-health {
+  background: linear-gradient(90deg, #4CAF50, #8BC34A);
+}
+
+#fortress-health {
+  background: linear-gradient(90deg, #2196F3, #03A9F4);
+}
+
+/* Game Over Screen */
+#game-over-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+}
+
+#game-over-screen h1 {
+  font-size: 60px;
+  color: #f44336;
+  margin-bottom: 30px;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+}
+
+#game-over-screen p {
+  font-size: 24px;
+  margin: 10px 0;
+}
+
+#high-score-message {
+  color: #FFD700;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+/* Pause Screen */
+#pause-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+}
+
+#pause-screen h1 {
+  font-size: 48px;
+  margin-bottom: 30px;
+}
+
+/* Victory Screen */
+#victory-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+}
+
+#victory-screen h1 {
+  font-size: 60px;
+  color: #4CAF50;
+  margin-bottom: 30px;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+}
+
+#victory-screen p {
+  font-size: 24px;
+  margin: 10px 0;
+}
+
+/* Buttons */
+button {
+  margin-top: 20px;
+  padding: 15px 40px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+  pointer-events: auto;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #45a049, #3d8b40);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.4);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+#quit-button {
+  background: linear-gradient(135deg, #f44336, #d32f2f);
+}
+
+#quit-button:hover {
+  background: linear-gradient(135deg, #d32f2f, #c62828);
+}
+
+/* Hidden class */
+.hidden {
+  display: none !important;
+}
